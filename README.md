@@ -1,6 +1,16 @@
 ### Hi, I'm Sai Karthik 👋
 
-AI Engineer at **Corespan Systems**, Hyderabad. I build agentic AI that runs in production: MCP servers, secure agent gateways, infrastructure RCA agents, RAG pipelines, and multi-GPU LLM benchmarking.
+AI Engineer at **Corespan Systems**, Hyderabad. I build agentic AI that runs in production: MCP servers, secure agent gateways, infrastructure RCA agents, RAG pipelines, and multi-GPU LLM benchmarking. On the side, I trained a small Telugu LLM from scratch.
+
+### Telugu Panchangam LLM
+
+**[telugu-panchangam-llm](https://github.com/abburisaikarthik/telugu-panchangam-llm)** is a 44M-parameter Telugu language model that I wrote and trained from scratch on my laptop (RTX 4050, 6 GB). It answers Panchangam (పంచాంగం) questions in Telugu, English, or Tenglish by calling an exact calculation engine instead of guessing.
+
+<a href="https://github.com/abburisaikarthik/telugu-panchangam-llm"><img src="https://raw.githubusercontent.com/abburisaikarthik/telugu-panchangam-llm/main/docs/chat-screenshot.jpg" alt="The chat page answering Panchangam questions in Telugu, Tenglish and English, with the engine call under each answer" width="640"></a>
+
+- Llama-style decoder in PyTorch (RMSNorm, RoPE, SwiGLU, grouped-query attention, KV cache) and a 16k BPE tokenizer for Telugu, English, and romanized Telugu. Pretrained on 876M tokens in 9 h 45 min.
+- Fine-tuned on 40k generated conversations to call a Panchangam engine built on Swiss Ephemeris. It gets 82% of 145 hand-written unseen questions fully right; the same model without the tool gets 17%.
+- Served by a standard-library HTTP API with token streaming and a chat page: 0.78 s median answer on CPU, from an 84 MB float16 release.
 
 ### What I'm building
 
@@ -26,7 +36,7 @@ AI Engineer at **Corespan Systems**, Hyderabad. I build agentic AI that runs in 
 
 ### Stack
 
-**AI:** LangGraph · LangChain · vLLM · Ollama · PyTorch · Kubeflow · Qdrant · pgvector · Memgraph · MCP<br>
+**AI:** LangGraph · LangChain · vLLM · Ollama · PyTorch (LLM pretraining, fine-tuning) · Kubeflow · Qdrant · pgvector · Memgraph · MCP<br>
 **Backend:** Python (Django, FastAPI, Flask) · Rust (Axum, Tokio, SQLx) · PostgreSQL · Redis · RabbitMQ<br>
 **Infra:** Docker · Kubernetes · AWS (Certified) · CUDA · Prometheus · Grafana
 
