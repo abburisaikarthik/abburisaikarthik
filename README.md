@@ -9,7 +9,7 @@ AI Engineer at **Corespan Systems**, Hyderabad. I build agentic AI that runs in 
 <a href="https://github.com/abburisaikarthik/telugu-panchangam-llm"><img src="https://raw.githubusercontent.com/abburisaikarthik/telugu-panchangam-llm/main/docs/chat-screenshot.jpg" alt="The chat page answering Panchangam questions in Telugu, Tenglish and English, with the engine call under each answer" width="640"></a>
 
 - Llama-style decoder in PyTorch (RMSNorm, RoPE, SwiGLU, grouped-query attention, KV cache) and a 16k BPE tokenizer for Telugu, English, and romanized Telugu. Pretrained on 876M tokens in 9 h 45 min.
-- Fine-tuned on 40k generated conversations to call a Panchangam engine built on Swiss Ephemeris. It gets 82% of 145 hand-written unseen questions fully right; the same model without the tool gets 17%.
+- Fine-tuned on 40k generated conversations to call a Panchangam engine built on Swiss Ephemeris. It gets 82% of 119 hand-written unseen Panchangam questions fully right; the same base model fine-tuned without the tool gets 17%.
 - Served by a standard-library HTTP API with token streaming and a chat page: 0.78 s median answer on CPU, from an 84 MB float16 release.
 
 ### What I'm building
